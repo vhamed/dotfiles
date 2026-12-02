@@ -12,9 +12,9 @@ bindkey '^R' history-incremental-search-backward
 # bindkey '^S' history-incremental-search-forward
 
 # Key bindings for history backward search in differnet mods
-# bindkey -M viins '^P' history-incremental-search-forward
-# bindkey -M vicmd '^P' history-incremental-search-forward
-# bindkey -M isearch '^P' history-incremental-search-forward
+bindkey -M viins '^S' history-incremental-search-forward
+bindkey -M vicmd '^S' history-incremental-search-forward
+bindkey -M isearch '^S' history-incremental-search-forward
 # bindkey '^P' history-incremental-search-forward
 
 bindkey -M isearch '^J' accept-search

@@ -30,3 +30,11 @@ vim.api.nvim_create_autocmd({ "BufNewFile", "BufRead" }, {
     end,
     desc = "Set filetype for env Jinja2 templates to bash",
 })
+
+vim.api.nvim_create_autocmd({ "BufNewFile", "BufRead" }, {
+    pattern = "*.blade.php",
+    callback = function()
+        vim.bo.filetype = "php"
+    end,
+    desc = "Set filetype for .blade.php templates to php",
+})
