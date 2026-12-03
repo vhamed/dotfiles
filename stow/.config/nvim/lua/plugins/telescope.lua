@@ -1,20 +1,3 @@
-require("telescope").setup({
-	pickers = {
-		git_bcommits = {
-			git_command = {
-				"git",
-				"log",
-				"--decorate=short",
-				"--pretty=oneline",
-				"--abbrev-commit",
-				"--relative-date",
-				"--color=never",
-				"--",
-			},
-		},
-	},
-})
-
 return {
 	"nvim-telescope/telescope.nvim",
 	event = "VimEnter",
@@ -47,6 +30,8 @@ return {
 		-- [[ Configure Telescope ]]
 		require("telescope").setup({
 			defaults = {
+        -- layout_strategy = 'vertical',
+        -- layout_config = { height = 0.95 },
 				set_env = { ["COLORTERM"] = "truecolor" },
 				mappings = {
 					i = {
@@ -67,6 +52,20 @@ return {
 					require("telescope.themes").get_dropdown(),
 				},
 			},
+      pickers = {
+        git_bcommits = {
+          git_command = {
+            "git",
+            "log",
+            "--decorate=short",
+            "--pretty=oneline",
+            "--abbrev-commit",
+            "--relative-date",
+            "--color=never",
+            "--",
+          },
+        },
+      },
 		})
 
 		-- Enable Telescope extensions if they are installed
@@ -91,43 +90,43 @@ return {
 		vim.keymap.set("n", "<leader>st", builtin.colorscheme, { desc = "[S]earch [T]hemes" })
 		vim.keymap.set("n", "<leader>so", builtin.buffers, { desc = "[S]earch in [O]pen buffers" })
 
-		-- vim.keymap.set("v", "<leader>f", function()
-		-- 	local originalText = vim.getVisualSelection()
-		-- 	local text = string.gsub(originalText, "%(", "\\(")
-		-- 	builtin.live_grep({
-		-- 		default_text = text,
-		-- 		prompt_title = string.format("Find word (%s)", text),
-		-- 	})
-		-- end, { desc = "[F]ind hightlighted text" })
-		--
-		local getVisualSelection = function()
-			vim.cmd('noau normal! ""')
-			local text = vim.fn.getreg("v")
-			vim.fn.setreg("v", {})
+    function vim.getVisualSelection()
+      local current_clipboard_content = vim.fn.getreg('"')
 
-			text = string.gsub(text, "\n", "") -- text is always "" for v mode
-			if #text > 0 then
-				return text
-			else
-				return vim.fn.expand("<cword>") or ""
-			end
-		end
+      vim.cmd('noau normal! "vy"')
+      local text = vim.fn.getreg('v')
+      vim.fn.setreg('v', {})
 
-		vim.keymap.set("v", "<leader>f", function()
-			local text = getVisualSelection()
+      vim.fn.setreg('"', current_clipboard_content)
 
-			builtin.live_grep({
-				default_text = text,
+      text = string.gsub(text, "\n", "")
+      if #text > 0 then
+        return text
+      else
+        return ''
+      end
+    end
+
+    vim.keymap.set('v', '<leader>f', function()
+      local text = vim.getVisualSelection()
+      builtin.grep_string({ 
+        search = text,
 				prompt_title = string.format("Find: %s", text),
-			})
-		end, { desc = "[F]ind highlighted text" })
+      })
+    end, { noremap = true, silent = true })
 
 		-- Shortcut for searching your Neovim configuration files
-		vim.keymap.set("n", "<leader>s.", function()
+		-- vim.keymap.set("n", "<leader>s.", function()
+		-- 	builtin.find_files({
+		-- 		hidden = true,
+		-- 		cwd = "~/Repos/dotfiles",
+		-- 	})
+		-- end, { desc = "[S]earch [.]files" })
+
+		vim.keymap.set("n", "<leader>s.f", function()
 			builtin.find_files({
 				hidden = true,
-				cwd = "~/Repos/dotfiles",
 			})
-		end, { desc = "[S]earch [.]files" })
+		end, { desc = "[S]earch [.] [.]files" })
 	end,
 }
