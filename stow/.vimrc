@@ -3,6 +3,7 @@ filetype off
 
 " Basics configurations 
 set noshowmode
+set mouse=a
 set cursorline
 set linespace=10 " work only for gvim, for vim console check terminal options
 set wildmenu    " command-line completion operates in an enhanced mode.

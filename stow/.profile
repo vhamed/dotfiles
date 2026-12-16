@@ -44,6 +44,16 @@ if [ -d "$HOME/.cargo/bin" ] ; then
     PATH="$HOME/.cargo/bin:$PATH"
 fi
 
+if command -v fnm >/dev/null 2>&1; then
+    eval "$(fnm env)"
+fi
+
+FNM_PATH="$HOME/.local/share/fnm"
+if [ -d "$FNM_PATH" ]; then
+  export PATH="$FNM_PATH:$PATH"
+  eval "$(fnm env --shell zsh)"
+fi
+
 export PASSWORD_STORE_DIR="${XDG_DATA_HOME:-$HOME/.local/share}"/pass
 export GNUPGHOME="${XDG_DATA_HOME:-$HOME/.local/share}"/gnupg
 export HISTFILE="${XDG_DATA_HOME:-$HOME/.local/share}"/sh/history

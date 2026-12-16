@@ -82,6 +82,14 @@ aptUnlock2 () {
 }
 
 # Git 
+gb () {
+  git branch $@
+}
+
+gc () {
+  git commit -m $@
+}
+
 gl () {
   git log $@
 }
